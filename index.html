@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chai & Co. - Artisanal Chai & Indian Cafe</title>
+  <meta name="description" content="Experience authentic handcrafted Kulhad Masala Chai, Kashmiri Kahwa, Bun Maska, and fresh snacks delivered hot to your doorstep." />
+
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Sticky Glassmorphism Header -->
+  <header id="navbar" class="navbar">
+    <div class="nav-left">
+      <a href="#" class="brand-logo">
+        <i class="fas fa-mug-hot logo-icon"></i>
+        CHAI <span>& CO.</span>
+      </a>
+      <ul class="nav-links">
+        <li class="nav-link active" data-tab="all"><a href="#menuSection">Menu</a></li>
+        <li class="nav-link" data-tab="signature"><a href="#menuSection">Signature Teas</a></li>
+        <li class="nav-link" data-tab="coolers"><a href="#menuSection">Iced Chai</a></li>
+        <li class="nav-link" data-tab="snacks"><a href="#menuSection">Snacks</a></li>
+        <li class="nav-link" id="customBrewNavBtn"><a href="#brewCustomizer">Brew Your Chai</a></li>
+      </ul>
+    </div>
+
+    <div class="nav-right">
+      <div class="search-box">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="searchInput" placeholder="Search chai, snacks, combos..." />
+      </div>
+
+      <button id="cartBtn" class="cart-btn" title="Shopping Cart">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-label">Cart</span>
+        <span id="cartBadgeCount" class="cart-badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-steam">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="hero-content">
+      <div class="hero-tag">
+        <i class="fas fa-fire"></i> BREWED FRESH EVERY 15 MINS
+      </div>
+      <h1 class="hero-title">Warm Kulhad Chai, Handcrafted Memories.</h1>
+      <p class="hero-subtitle">
+        Indulge in authentic Assam black tea crushed with fresh ginger, green cardamom, organic jaggery, and served in clay kulhads. Pair it with hot bun maska and samosas.
+      </p>
+      <div class="hero-actions">
+        <a href="#menuSection" class="btn btn-primary">
+          <i class="fas fa-utensils"></i> Order Online Now
+        </a>
+        <a href="#brewCustomizer" class="btn btn-secondary">
+          <i class="fas fa-sliders-h"></i> Customize Your Brew
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">150K+</span>
+          <span class="stat-lbl">Cups Served</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">4.9 ★</span>
+          <span class="stat-lbl">Customer Rating</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">25 Mins</span>
+          <span class="stat-lbl">Avg. Delivery</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-container">
+
+    <!-- Category Filter Tabs -->
+    <section id="menuSection" class="menu-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Explore Our Craft Menu</h2>
+          <p class="section-subtitle">Handpicked teas, freshly baked buns, crisp savories, and savings combos.</p>
+        </div>
+        <div class="category-tabs">
+          <button class="tab-btn active" data-category="all">All Items</button>
+          <button class="tab-btn" data-category="signature"><i class="fas fa-mug-hot"></i> Signature Teas</button>
+          <button class="tab-btn" data-category="coolers"><i class="fas fa-glass-whiskey"></i> Iced Chai</button>
+          <button class="tab-btn" data-category="snacks"><i class="fas fa-cookie-bite"></i> Snacks</button>
+          <button class="tab-btn" data-category="combos"><i class="fas fa-percentage"></i> Value Combos</button>
+        </div>
+      </div>
+
+      <!-- Menu Grid -->
+      <div id="menuGrid" class="menu-grid"></div>
+    </section>
+
+    <!-- Custom Chai Brew Builder -->
+    <section id="brewCustomizer" class="brew-section">
+      <div class="brew-card">
+        <div class="brew-info">
+          <span class="badge-amber"><i class="fas fa-magic"></i> Interactive Customizer</span>
+          <h2>Craft Your Perfect Chai</h2>
+          <p>Choose your tea leaf blend, milk preference, sweetness level, and signature spice infusions.</p>
+
+          <form id="brewForm" class="brew-form">
+            <!-- Tea Base -->
+            <div class="form-group">
+              <label><i class="fas fa-leaf"></i> Tea Base</label>
+              <div class="radio-group">
+                <label class="radio-card active">
+                  <input type="radio" name="teaBase" value="Assam Strong Black" checked />
+                  <span>Assam Strong</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="teaBase" value="Darjeeling Orthodox" />
+                  <span>Darjeeling Light</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="teaBase" value="Kashmiri Green Tea" />
+                  <span>Green Kahwa</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Milk Base -->
+            <div class="form-group">
+              <label><i class="fas fa-blender"></i> Milk Selection</label>
+              <div class="radio-group">
+                <label class="radio-card active">
+                  <input type="radio" name="milkType" value="Whole Cream Milk" checked />
+                  <span>Whole Milk</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="milkType" value="Oat Milk" />
+                  <span>Oat Milk (+₹15)</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="milkType" value="Almond Milk" />
+                  <span>Almond (+₹20)</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="milkType" value="No Milk (Black)" />
+                  <span>Black Tea</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Sweetener -->
+            <div class="form-group">
+              <label><i class="fas fa-cubes"></i> Sweetness</label>
+              <div class="radio-group">
+                <label class="radio-card active">
+                  <input type="radio" name="sweetener" value="Organic Jaggery (Gur)" checked />
+                  <span>Organic Gur</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="sweetener" value="White Sugar" />
+                  <span>Sugar</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="sweetener" value="Sugar Free Stevia" />
+                  <span>Stevia</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="sweetener" value="Unsweetened" />
+                  <span>No Sweetener</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Spices -->
+            <div class="form-group">
+              <label><i class="fas fa-mortar-pestle"></i> Fresh Spice Infusions</label>
+              <div class="checkbox-group">
+                <label class="checkbox-card">
+                  <input type="checkbox" name="spice" value="Crushed Ginger" checked />
+                  <span>Fresh Ginger</span>
+                </label>
+                <label class="checkbox-card">
+                  <input type="checkbox" name="spice" value="Green Cardamom (Elaichi)" checked />
+                  <span>Cardamom</span>
+                </label>
+                <label class="checkbox-card">
+                  <input type="checkbox" name="spice" value="Cinnamon & Clove" />
+                  <span>Cinnamon & Clove</span>
+                </label>
+                <label class="checkbox-card">
+                  <input type="checkbox" name="spice" value="Saffron Strands" />
+                  <span>Saffron (+₹25)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Container Option -->
+            <div class="form-group">
+              <label><i class="fas fa-wine-glass-alt"></i> Serving Style</label>
+              <div class="radio-group">
+                <label class="radio-card active">
+                  <input type="radio" name="vessel" value="Earthy Clay Kulhad" checked />
+                  <span>Earthy Clay Kulhad</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="vessel" value="Insulated Flask (500ml)" />
+                  <span>Thermal Flask (+₹40)</span>
+                </label>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Dynamic Brew Preview Card -->
+        <div class="brew-preview">
+          <div class="preview-cup">
+            <i class="fas fa-mug-hot cup-icon"></i>
+            <div class="steam-wrap"><span></span><span></span><span></span></div>
+          </div>
+          <h3>Your Custom Brew Summary</h3>
+          <ul id="brewSummaryList" class="brew-summary-list">
+            <li><strong>Base:</strong> <span id="summaryBase">Assam Strong Black</span></li>
+            <li><strong>Milk:</strong> <span id="summaryMilk">Whole Cream Milk</span></li>
+            <li><strong>Sweetener:</strong> <span id="summarySweetener">Organic Jaggery (Gur)</span></li>
+            <li><strong>Spices:</strong> <span id="summarySpices">Fresh Ginger, Green Cardamom</span></li>
+            <li><strong>Serving:</strong> <span id="summaryVessel">Earthy Clay Kulhad</span></li>
+          </ul>
+
+          <div class="brew-price-box">
+            <span class="price-label">Custom Brew Total</span>
+            <span id="customBrewPrice" class="price-val">₹59</span>
+          </div>
+
+          <button id="addCustomBrewBtn" class="btn btn-primary btn-block">
+            <i class="fas fa-cart-plus"></i> Add Custom Brew to Cart
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div id="cartDrawer" class="cart-drawer">
+    <div class="drawer-header">
+      <h3><i class="fas fa-shopping-bag"></i> Your Order Summary</h3>
+      <button id="closeCartBtn" class="close-btn"><i class="fas fa-times"></i></button>
+    </div>
+
+    <div id="cartItemsContainer" class="drawer-body">
+      <!-- Cart items rendered via JS -->
+    </div>
+
+    <div class="drawer-footer">
+      <div class="promo-box">
+        <input type="text" id="promoInput" placeholder="Promo code (Try: CHAI10)" />
+        <button id="applyPromoBtn" class="btn-promo">Apply</button>
+      </div>
+      <div id="promoMessage" class="promo-msg"></div>
+
+      <div class="summary-rows">
+        <div class="summary-row"><span>Item Subtotal</span><span id="subtotalAmount">₹0</span></div>
+        <div class="summary-row"><span>Taxes & Packaging</span><span id="taxAmount">₹0</span></div>
+        <div class="summary-row discount" id="discountRow" style="display: none;">
+          <span>Discount (CHAI10)</span><span id="discountAmount">-₹0</span>
+        </div>
+        <div class="summary-row total"><span>Total Payable</span><span id="totalAmount">₹0</span></div>
+      </div>
+
+      <button id="checkoutBtn" class="btn btn-primary btn-block">
+        Proceed to Checkout <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+  <div id="cartBackdrop" class="cart-backdrop"></div>
+
+  <!-- Checkout & Live Tracking Modal -->
+  <div id="checkoutModal" class="modal-backdrop">
+    <div class="modal-card">
+      <button id="closeCheckoutBtn" class="close-btn modal-close"><i class="fas fa-times"></i></button>
+      
+      <div id="checkoutStepForm">
+        <h2>Delivery & Payment Details</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">Complete your details to place the order.</p>
+
+        <form id="orderForm" class="checkout-form">
+          <div class="form-row">
+            <input type="text" id="custName" placeholder="Full Name" required />
+            <input type="tel" id="custPhone" placeholder="Mobile Number" required />
+          </div>
+          <textarea id="custAddress" placeholder="Delivery Address (House no, Street, Landmark)" required></textarea>
+          
+          <label style="font-weight: 600; margin-top: 10px; display: block;">Payment Method</label>
+          <div class="radio-group" style="margin-top: 8px;">
+            <label class="radio-card active">
+              <input type="radio" name="payMethod" value="UPI / GPay / PhonePe" checked />
+              <span>UPI / GPay / Paytm</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="payMethod" value="Credit/Debit Card" />
+              <span>Card</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="payMethod" value="Cash on Delivery" />
+              <span>Cash on Delivery</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top: 20px;">
+            Confirm Order & Track Live <i class="fas fa-check-circle"></i>
+          </button>
+        </form>
+      </div>
+
+      <!-- Live Order Tracking (Shown after checkout) -->
+      <div id="trackingStep" style="display: none;">
+        <div class="order-success-header">
+          <i class="fas fa-check-circle success-icon"></i>
+          <h2>Order Confirmed!</h2>
+          <p id="orderIdText" class="order-id">Order ID: #CHAI-89420</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-step done">
+            <div class="step-icon"><i class="fas fa-file-alt"></i></div>
+            <div class="step-info"><h4>Order Received</h4><p>Kitchen accepted your order</p></div>
+          </div>
+          <div class="timeline-step active" id="stepBrewing">
+            <div class="step-icon"><i class="fas fa-fire"></i></div>
+            <div class="step-info"><h4>Brewing Fresh Chai</h4><p>Steeping Assam leaves & spices</p></div>
+          </div>
+          <div class="timeline-step" id="stepDelivery">
+            <div class="step-icon"><i class="fas fa-motorcycle"></i></div>
+            <div class="step-info"><h4>Out for Delivery</h4><p>Rider partner assigned</p></div>
+          </div>
+          <div class="timeline-step" id="stepDelivered">
+            <div class="step-icon"><i class="fas fa-mug-hot"></i></div>
+            <div class="step-info"><h4>Delivered</h4><p>Enjoy your hot Kulhad Chai!</p></div>
+          </div>
+        </div>
+
+        <button id="finishTrackingBtn" class="btn btn-secondary btn-block" style="margin-top: 20px;">
+          Back to Menu
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="brand-logo" style="margin-bottom: 12px;">
+          <i class="fas fa-mug-hot logo-icon"></i> CHAI <span>& CO.</span>
+        </a>
+        <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6;">
+          Handcrafted Assam tea, organic jaggery, fresh crushed spices, and authentic street snacks delivered with love.
+        </p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#menuSection">Our Menu</a></li>
+          <li><a href="#brewCustomizer">Custom Chai Builder</a></li>
+          <li><a href="#">Bulk Catering</a></li>
+          <li><a href="#">Franchise Opportunity</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Operating Hours</h4>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Mon - Sun: 7:00 AM - 11:00 PM</p>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 8px;">Express 25-min delivery guaranteed.</p>
+      </div>
+      <div>
+        <h4>Connect With Us</h4>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Chai & Co. - Built with Antigravity AI. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="menu.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
